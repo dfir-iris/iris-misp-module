@@ -155,29 +155,35 @@ class MispHandler:
 
         return self._handle_misp_report(ioc, report, self.mod_config.get('misp_domain_report_template'))
 
-    def handle_misp_ip(self, ioc):
+    def handle_misp_ip(self, ioc, ip=None):
         """
         Handles an IOC of type IP and adds MISP insights
 
         :param ioc: IOC instance
+        :param ip: Optional lookup value for a composite IOC
         :return: IIStatus
         """
 
-        self.log.info(f'Getting IP report for {ioc.ioc_value}')
-        report = self.misp.get("misp").search_ip(ioc.ioc_value)
+        if ip is None:
+            ip = ioc.ioc_value
+        self.log.info(f'Getting IP report for {ip}')
+        report = self.misp.get("misp").search_ip(ip)
 
         return self._handle_misp_report(ioc, report, self.mod_config.get('misp_ip_report_template'))
 
-    def handle_misp_hash(self, ioc):
+    def handle_misp_hash(self, ioc, hash_value=None):
         """
         Handles an IOC of type hash and adds VT insights
 
         :param ioc: IOC instance
+        :param hash_value: Optional lookup value for a composite IOC
         :return: IIStatus
         """
 
-        self.log.info(f'Getting hash report for {ioc.ioc_value}')
-        report = self.misp.get("misp").search_hash(ioc.ioc_value)
+        if hash_value is None:
+            hash_value = ioc.ioc_value
+        self.log.info(f'Getting hash report for {hash_value}')
+        report = self.misp.get("misp").search_hash(hash_value)
 
         return self._handle_misp_report(ioc, report, self.mod_config.get('misp_hash_report_template'))
 
