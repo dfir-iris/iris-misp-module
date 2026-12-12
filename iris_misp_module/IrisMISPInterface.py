@@ -128,10 +128,10 @@ class IrisMISPInterface(IrisModuleInterface):
                 status = misp_handler.handle_misp_domain_ip(ioc=element)
                 in_status = InterfaceStatus.merge_status(in_status, status)
             elif element.ioc_type.type_name.startswith('ip'):
+                ip = element.ioc_value
                 if element.ioc_type.type_name.endswith('|port'):
-                    ip, _ = element.ioc_value.split('|')
-                    element.ioc_value = ip
-                status = misp_handler.handle_misp_ip(ioc=element)
+                    ip, _ = ip.split('|')
+                status = misp_handler.handle_misp_ip(ioc=element, ip=ip)
                 in_status = InterfaceStatus.merge_status(in_status, status)
 
             elif 'domain' in element.ioc_type.type_name:
@@ -146,9 +146,8 @@ class IrisMISPInterface(IrisModuleInterface):
                 status = misp_handler.handle_misp_hash(ioc=element)
                 in_status = InterfaceStatus.merge_status(in_status, status)
             elif element.ioc_type.type_name.startswith('filename|'):
-                _, hash = element.ioc_value.split('|')
-                element.ioc_value = hash
-                status = misp_handler.handle_misp_hash(ioc=element)
+                _, hash_value = element.ioc_value.split('|')
+                status = misp_handler.handle_misp_hash(ioc=element, hash_value=hash_value)
                 in_status = InterfaceStatus.merge_status(in_status, status)
 
             else:
